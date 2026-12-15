@@ -1,0 +1,902 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The moving-target Duffin--Schaeffer theorem in dimension two and quantitative approximation by systems of forms},pdfauthor={Robin Gounder and Samuel Schmidt},pdfkeywords={Duffin--Schaeffer conjecture, moving targets, Diophantine approximation, gcd sums, Khintchine--Groshev theorem}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\q}{\mathbf q}
+\newcommand{\s}{\mathbf s}
+\newcommand{\vvec}{\mathbf v}
+\newcommand{\p}{\mathbf p}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tl}{\widetilde}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\title{\vspace{-34pt}The moving-target Duffin--Schaeffer theorem\\in dimension two and quantitative approximation\\by systems of forms\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence: \href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{15 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bfseries\boldmath
+We prove the two-dimensional moving-target Duffin--Schaeffer conjecture
+of Hauke and Ramírez. For any number of variables and at least two
+simultaneous forms, the shift and the approximation function may both
+depend arbitrarily on the integer coefficient vector. For bounded
+expected counts per vector we obtain an almost sure error
+$O(M^{1/2+\eps})$ in terms of the cumulative expectation $M$. We allow unbounded
+individual expectations and prove a corresponding theorem for one form
+in at least two variables with radii depending on height. These results
+give both cases of the moving-ball conjecture of Allen and Ramírez and
+answer a counting question of Beresnevich and Velani. The proof identifies
+exceptional overlaps by residue classes of numerators. Around a
+four-cycle the classes satisfy an exact compatibility relation, even
+when the approximating intervals are long. Removing the classes that
+occur most often then gives a summable bound for the remaining overlaps.
+\end{abstract}
+{\raggedright\noindent\textbf{Keywords}\quad Duffin--Schaeffer conjecture, moving targets,
+Khintchine--Groshev theorem, metric Diophantine approximation, GCD sums.\par}
+
+\section{Moving targets and reduced numerators}
+
+Let $\theta_q\in\R^2$ and $\psi(q)\ge0$ be arbitrary sequences indexed by positive
+integers. For each $q$ we consider the inequalities
+\[
+  |q x_i-p_i-\theta_{q,i}|<\psi(q),\qquad (p_i,q)=1\quad (i=1,2).
+\]
+Coprimality is imposed in each coordinate separately. Even an integer
+translation of the target may therefore change the permitted centres.
+
+\begin{theorem}\label{th:plane}
+For almost every $x\in\R^2$ there are solutions for infinitely many $q$
+if and only if
+\[
+             \sum_{q\ge1}\left(\frac{\varphi(q)}{q}\psi(q)\right)^2=\infty .
+\]
+\end{theorem}
+
+This is Conjecture~1 of Hauke and Ramírez \cite{HR}. Their Theorem~1
+treats three or more coordinates, and their Theorem~2 gives a
+counterexample in one coordinate. With no coprimality condition we also
+obtain both cases of Conjecture~2 of Allen and Ramírez \cite{AR}. The
+simultaneous case $(n,m)=(1,2)$ follows below, and the dual case
+$(2,1)$ follows from Theorem~\ref{th:dual} in Section~\ref{sec:dual}.
+
+\subsection{The counting theorem}
+
+Take $m\ge2$ and $n\ge1$. Let $\PP$ be any fixed set of primes. Write
+\[
+  \kappa(t)=\prod_{\substack{\ell\in\PP\\ \ell\mid t}}(1-1/\ell)
+  \quad(t\ne0),\qquad g(\q)=\gcd(q_1,\ldots,q_n)>0
+  \quad(\q\in\Z^n\setminus\{0\}).
+\]
+A numerator $\p\in\Z^m$ is admissible at $\q$ when no $\ell\in\PP$
+dividing $g(\q)$ divides any $p_i$. This includes both unrestricted
+numerators and the full coordinatewise coprimality condition.
+For arbitrary $\psi_\q\in[0,\infty)$ and $\theta_\q\in\R^m$ let
+\[
+ F_\q(X)=\sum_{\p\ {\rm admissible\ at}\ \q}
+   \ind_{\{\norm{X\q-\p-\theta_\q}<\psi_\q\}},
+ \qquad X\in\T^{m\times n},\qquad \T=\R/\Z.
+\]
+We use Haar probability throughout. Each $F_\q$ is periodic in every
+matrix entry. Counts include multiplicity when several numerators work.
+For example, with all primes, $q=6^k$, $k\ge1$, zero shift and
+radius $3/2$, the admissible integers in a coordinate are $\pm1\bmod6$.
+The covered proportion is $5/6$ in each coordinate although the mean
+count is one.
+For one row the scalar product with $\q/g(\q)$ is uniform modulo one.
+Integrating the translated intervals over a period therefore gives
+\[
+ \eta_\q=\kappa(g(\q))\psi_\q,\qquad
+ w_\q=\E F_\q=(2\eta_\q)^m .
+\]
+Fix a sequence of distinct nonzero vectors $\q_j$, in any order, and put
+\[
+ S_N=\sum_{j\le N}F_{\q_j},\qquad
+ M_N=\sum_{j\le N}w_{\q_j},\qquad B_N=\max(1,\max_{j\le N}\eta_{\q_j}).
+\]
+
+\begin{theorem}\label{th:main}
+If $M_N\to\infty$, then for each $\eps>0$, almost surely,
+\begin{equation}\label{eq:main}
+ S_N=M_N+O\big(M_N^{1/2+\eps} B_N^{(m-1)/2}\big).
+\end{equation}
+The exceptional null set and implied constant may depend on the data.
+In particular $S_N\sim M_N$ with no size restriction on $\psi$.
+If $\PP=\varnothing$ and $\psi_\q\le1/2$, the error in
+\eqref{eq:main} can be replaced by
+\[
+ O\left(\sqrt{M_N}\,(\log(2+M_N))^{\gamma_m+\eps}\right),
+ \qquad \gamma_2=2,\qquad \gamma_m=3/2\quad(m\ge3).
+\]
+\end{theorem}
+
+Indeed $B_N\le 1+M_N^{1/m}$, so that one can use any $\eps<1/(2m)$
+for the asymptotic. For bounded $\eta_\q$ the power $1/2$ cannot be
+decreased in general. With $n=1$, $\PP=\varnothing$, $q_j=2^j$,
+$\theta_{q_j}=(1/4,\ldots,1/4)$ and $\psi_{q_j}=1/4$, the indicators
+depend on successive independent binary digits in each coordinate.
+The central limit theorem rules out an almost sure power saving over
+$\sqrt{M_N}$ in this example.
+
+\begin{corollary}\label{cor:KG}
+For almost every $X$, the inequality defining $F_\q$ has admissible
+solutions at infinitely many distinct vectors in the sequence if and
+only if $\sum_j\eta_{\q_j}^m=\infty$.
+\end{corollary}
+\begin{proof}
+Each count is finite. The divergence assertion follows from
+Theorem~\ref{th:main}, and the convergence assertion follows by
+integrating the sum. Taking all primes and positive integers with $m=2$
+gives Theorem~\ref{th:plane}.
+\end{proof}
+
+With all primes, Corollary~\ref{cor:KG} also allows the unrestricted
+movement raised after Theorem~3 of \cite{HR}. Without any primes it
+allows arbitrary balls in the maximum norm, varying with the full
+vector. The corresponding divergence assertion for Euclidean balls
+follows by inscribing cubes of comparable measure.
+
+\subsection{Where the main difficulty occurs}
+
+Pollington and Vaughan \cite{PV} proved the homogeneous higher-dimensional
+Duffin--Schaeffer theorem. In the homogeneous case with positive scalar
+denominators and radii at most $1/2$, O'Reilly \cite{OR} proved the
+$M^{1/2+\eps}$ counting estimate, extending the quantitative work of
+Koukoulopoulos, Maynard and Yang \cite{KMY}. For unrestricted numerators
+and a fixed shift in two dimensions, Allen, Hauke--Treuer and Ramírez
+\cite{AHR} proved the full divergence theorem without monotonicity.
+The shift here may move independently at every denominator, including
+its integer part in the reduced problem. In particular, even with zero shift, the
+unrestricted two-dimensional asymptotic without monotonicity answers
+the question recorded just after Theorem~1 in \cite{OR}.
+
+For one form in two variables, Kim \cite{Kim} proved the unrestricted
+fixed-shift dichotomy. In the case of a non-Liouville irrational
+shift and a power decay condition on the radii, Hauke
+\cite[Theorem~2]{Hauke} obtained an asymptotic with a
+$\log^{3/2+\eps}$ factor in the error. Allen and Ramírez \cite[Theorem~3]{AR2}
+proved a univariate reduced result for $n>2$. With their notation
+our results give Conjecture~1 of \cite{AR2} for $n\le2$ and $nm\ge2$,
+allowing shifts that vary with the entire vector. We exclude
+$n=m=1$. Even with more variables, for one form we retain a height
+hypothesis in the divergence statement. Arbitrary vector-indexed radii
+could be supported on a single ray, reproducing the one-dimensional
+moving-target counterexample.
+
+The only correlated terms come from proportional coefficient vectors.
+Write these as $b\vvec,a\vvec$ with $b\ge |a|\ge1$, $(a,b)=1$.
+At height $b\asymp H$, each vector can have $O(H^2)$ neighbours and
+a single coincidence can cost a proportion of order $H^{-m}$
+of its mass, up to divisor factors. For $m=2$ this gives no decay
+over dyadic heights. One cannot simply exclude the common centre as in
+the homogeneous reduced problem.
+
+Our argument separates pairs according to the \emph{effective} radii
+$\eta$. If one is moderately large, there are few relevant vertices
+relative to the expectation. A GCD matrix estimate then suffices.
+If both are tiny, the physical radii $\psi$ can still be large. We show
+that in each coordinate a single integer displacement accounts for all
+but a summable error. A four-cycle identity for these integers bounds
+the number of common neighbours after deleting a small proportion
+of numerator classes. The deletion is made once on a finite family
+and works for every subfamily. This last uniformity is used in passing
+from a mean square estimate to an almost sure count.
+
+\section{Counting one-dimensional overlaps}
+
+All estimates below are uniform in the shifts. Constants may depend on
+$m,n$ and on indicated positive exponents. We use the elementary estimates
+$\tau(t)\ll_\delta t^\delta$ and
+$\kappa(t)^{-1}\le\tau(t)$ for $t\ge1$, where $\tau$ is the divisor
+function.
+
+Consider a pair $\q=b\vvec$, $\s=a\vvec$ as above. Write $d=g(\vvec)$
+and take a dyadic $H\ge1$ with $H\le b<2H$. We allow $a=b=1$
+when computing the diagonal. In a single row of $X$ the scalar product
+with $\vvec/d$ is uniform modulo one. Denote it by $y$ and abbreviate the
+two shifts in this coordinate by $\theta_b,\theta_a$, with subscripts
+$b,a$ also used for the radii. The scalar counts involve
+\[
+ |bdy-u-\theta_b|<\psi_b,\qquad
+ |ady-t-\theta_a|<\psi_a ,
+\]
+where $u,t$ obey the corresponding restrictions. To a pair of integers
+$(u,t)$ assign
+\[
+ z=au-bt,\qquad c=b\theta_a-a\theta_b,\qquad
+ D=|a|\psi_b+b\psi_a,\qquad r=\min(\psi_b/b,\psi_a/|a|).
+\]
+
+\begin{lemma}\label{lem:scalar}
+Let $J$ be the integral of the product of the two scalar counts. Then
+\begin{align}
+ J&=\sum_{z\in\Z} A(z)L(z), \label{eq:J}\\
+ A(z)&=d\kappa(d)\,\ind_{\{\ell\nmid z\ \text{for all }\ell\in\PP,\ \ell\mid ab\}}
+ \prod_{\substack{\ell\in\PP,\ \ell\mid d\\ \ell\nmid ab}}
+ \left(1-\frac{1}{\ell-1}+\frac{\ind_{\ell\mid z}}{\ell-1}\right).
+ \label{eq:A}
+\end{align}
+Here $L(z)$ is the length of overlap of two real intervals of
+radii $\psi_b/(bd),\psi_a/(|a|d)$ with centres at distance
+$|z-c|/(b|a|d)$. In particular $0\le L\le 2r/d$ and $L$ is supported
+on $[c-D,c+D]$. For every $\delta>0$,
+\begin{equation}\label{eq:Jerror}
+ |J-4\eta_\q\eta_\s|\ll_\delta H^\delta
+       \min(\eta_\q/b,\eta_\s/|a|).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For fixed $z$ all solutions are $(u_0+bh,t_0+ah)$, $h\in\Z$.
+Increasing $h$ by $d$ translates the intervals in $y$ by one.
+Summing those translates and integrating on $[0,1)$ yields $L(z)$
+for each admissible class of $h$ modulo $d$. This unfolding allows
+arbitrarily long intervals.
+
+For $\ell\in\PP$ dividing $b$ we must have $\ell\nmid z$ since
+$a$ is a unit modulo $\ell$. When this holds, $u$ is admissible at
+$\ell$, and if $\ell\mid d$ exactly one class of $h\bmod\ell$ is
+forbidden by $t$. The same argument applies with $a,b$ interchanged.
+At $\ell\mid d$ in $\PP$ with $\ell\nmid ab$ there are two forbidden
+classes unless $\ell\mid z$, in which case they coincide. Multiplying
+these counts by the Chinese remainder theorem proves \eqref{eq:A}.
+This is the displacement count used in \cite[Lemma~2.1]{HR}, with
+a specified prime set and with multiplicities retained.
+
+There is a useful probability interpretation. Form a squarefree integer
+$R$ by independently including each prime in the product in
+\eqref{eq:A} with probability $1/(\ell-1)$. For $\ell=2$ this
+probability is one. The product equals $\Pr\{z\in R\Z\}$. For any interval $I$ and fixed $R$,
+inclusion--exclusion at the primes of $\PP$ dividing $ab$ gives
+\[
+ \sum_{z\in I\cap\Z}\ind_{R\mid z}
+ \ind_{\{\ell\nmid z\ \text{for all }\ell\in\PP,\ \ell\mid ab\}}
+ =\frac{|I|}{R}\kappa(ab)+O(\tau(|a|b)).
+\]
+Since $\E(1/R)=\prod_{\ell\in\PP,\ \ell\mid d,\ \ell\nmid ab}
+(1-1/\ell)$, the mean density for $A(z)$ is
+$d\kappa(bd)\kappa(ad)$. Its discrepancy on every interval is
+$O(d\kappa(d)\tau(|a|b))$.
+
+The positive superlevel sets of $L$ are intervals. Integrate the last
+discrepancy over their levels and use
+$\int_\R L(z)\,dz=4\psi_b\psi_a/d$, obtained by integrating the
+interval convolution. The resulting error is
+$O(r\kappa(d)\tau(|a|b))$. As
+$\kappa(d)/\kappa(bd)\le1/\kappa(b)$, and likewise for $a$, this
+implies \eqref{eq:Jerror}.
+\end{proof}
+
+Define
+\[
+ e_{\q\s}=\min\{w_\q/b^m,w_\s/|a|^m\}.
+\]
+The independence of the $m$ rows and \eqref{eq:Jerror} give
+\begin{equation}\label{eq:cross}
+ \left|\E(F_\q F_\s)-w_\q w_\s\right|
+ \ll_\delta H^\delta
+ \left(e_{\q\s}+(w_\q w_\s)^{1-1/m} e_{\q\s}^{1/m}\right).
+\end{equation}
+Indeed, for nonnegative $x,y$ the increment $(x+y)^m-x^m$ is
+$O_m(y^m+x^{m-1}y)$, and we may start with $\delta/m$ in
+\eqref{eq:Jerror}. In particular
+\begin{equation}\label{eq:diag}
+ \operatorname{Var}(F_\q)\ll w_\q\max(1,\eta_\q)^{m-1}.
+\end{equation}
+For nonproportional vectors the counts are independent. In each row
+the map defined by their primitive directions onto $\T^2$ is a
+surjective continuous homomorphism, so it pushes Haar measure to Haar
+measure.
+
+\section{Pairs with a moderately large effective radius}
+
+We give the matrix estimate used below, including its proof for
+completeness. The endpoint bound is a form of the spectral Gál
+estimate, see Lewko and Radziwiłł \cite{LR}.
+
+\begin{lemma}\label{lem:gcd}
+On any set of $t\ge1$ distinct nonzero integer vectors let
+$K_\alpha(\q,\s)=(|a|b)^{-\alpha}$ for a proportional pair in
+lowest terms, and zero otherwise. For any $\alpha>1/2$ and integer
+$l\ge1$,
+\[
+ \|K_\alpha\|_{2\to2}\ll_{\alpha,l} t^{1/(2l)}.
+ \qquad
+ \|K_1\|_{2\to2}\ll (\log\log(10+t))^2.
+\]
+If $K_1$ is multiplied entrywise on proportional pairs by $\tau(b|a|)$,
+its norm is $O((\log\log(10+t))^4)$.
+\end{lemma}
+
+\begin{proof}
+In a closed walk of length $2l$ starting at one vector the successive
+ratios are signed rationals with product one. The initial vector and
+the ratios determine every vertex. Dropping all restrictions other
+than the product condition on absolute values bounds each diagonal
+entry of $K_\alpha^{2l}$ by
+\[
+ 2^{2l}\prod_\ell
+ \sum_{\substack{h_1,\ldots,h_{2l}\in\Z\\\sum h_i=0}}
+ \ell^{-\alpha\sum |h_i|}.
+\]
+Here and below an unqualified $\ell$ ranges over all primes.
+For fixed $l$ the factors are $1+O_{\alpha,l}(\ell^{-2\alpha})$,
+which proves the first assertion by taking the trace.
+For $\alpha=1$ bound each factor for $\ell\le 4l$ by
+$((1+1/\ell)/(1-1/\ell))^{2l}$. For $\ell>4l$ the terms of total
+absolute degree at least two are $O(l^2/\ell^2)$, by the binomial
+series for $(1-2/\ell)^{-2l}$ after subtracting degrees zero and one.
+The product over those larger primes is at most $\exp(O(l))$. Mertens' product
+estimate and the $2l$-th root give
+$O(t^{1/(2l)}(\log(2+l))^2)$. Take $l=\lceil\log(2+t)\rceil$.
+
+For the last assertion the local weight is
+$(1+|h|)\ell^{-|h|}$. For $\ell\le8l$ the sum of these weights over
+$h\in\Z$ is $1+4/\ell+O(\ell^{-2})$. For larger primes use
+$1+|h|\le2^{|h|}$ to bound the terms of total degree at least two
+by the corresponding tail of $(1-4/\ell)^{-2l}$. This gives the
+bound exactly as before.
+\end{proof}
+
+Fix a finite family $\cI$ of distinct vectors. In sums over a subfamily
+$\cJ\subseteq\cI$ put
+\[
+ M=\sum_{\q\in\cJ}w_\q,\qquad W=1+M,\qquad
+ B=\max(1,\max_{\q\in\cJ}\eta_\q).
+\]
+We omit zero weights and may assume $M>0$. Each unordered pair of
+distinct proportional vectors is oriented as above, breaking ties
+arbitrarily. Call a pair at height $H$ \emph{large} if
+$\max(\eta_\q,\eta_\s)>H^{-40}$ and \emph{small} otherwise.
+
+\begin{lemma}\label{lem:large}
+The sum over large pairs in $\cJ$ of the absolute covariances is
+$O_\eps(M W^\eps B^{m-1})$. When $\PP=\varnothing$ and all
+$\psi_\q\le1/2$ it is $O(M(\log\log(10+M))^2)$.
+\end{lemma}
+
+\begin{proof}
+At fixed $H$ the large pairs use at most $C_m M H^{40m+2}$ vertices.
+Indeed at most $M H^{40m}$ vertices exceed the threshold, and the
+possible reduced ratios and their reciprocals give $O(H^2)$ neighbours
+per vertex. Since
+\[
+ e_{\q\s}\le\frac{\sqrt{w_\q w_\s}}{(b|a|)^{m/2}}
+ \le H^{-1/4}\sqrt{w_\q w_\s}\, K_{3/4}(\q,\s),
+\]
+Lemma~\ref{lem:gcd} with $l$ sufficiently large yields, for any
+$\rho>0$,
+\begin{equation}\label{eq:EH}
+ E_H:=\sum_{\text{large at }H}e_{\q\s}
+ \ll_\rho H^{-1/8} M W^\rho.
+\end{equation}
+We use the quadratic form on the vector of entries $\sqrt{w_\q}$,
+whose squared norm is at most $M$.
+
+For $H>W^{32m}$, Hölder's inequality bounds the sum of the second
+terms inside the parentheses in \eqref{eq:cross} by
+$M^{2-2/m}E_H^{1/m}$. Thus even after the factor $H^\delta$ the
+tail is $O(M)$, taking $\rho=1/4$ and $\delta<1/(16m)$.
+For $H\le W^{32m}$ the union of all vertices in the large pairs
+has size at most $C_m W^{C_m}$. On it use
+\[
+ (w_\q w_\s)^{1-1/m} e_{\q\s}^{1/m}
+ \le (2B)^{m-1}\frac{\sqrt{w_\q w_\s}}{(b|a|)^{1/2}} .
+\]
+Replace the last kernel by $(4H^2)^\delta K_{1/2+\delta}$.
+The product of this extra factor and $H^\delta$ is
+$O_\delta(W^{96m\delta})$. Each unordered pair occurs only once,
+so a single application of Lemma~\ref{lem:gcd}, first choosing
+$\delta$ small and then $l$ large in terms of $\eps,m$, proves
+the desired bound. The first term follows directly from \eqref{eq:EH}.
+
+For unrestricted numerators there is a second bound in
+\eqref{eq:Jerror}. We have $A(z)=d$. On scaling the two intervals in
+Lemma~\ref{lem:scalar} by $b|a|d$, the overlap sum becomes
+$1/(b|a|)$ times the integral over the shorter interval of the number
+of translates by integers of the longer interval containing the
+integration point. This number minus the longer length has period one,
+mean zero and absolute value at most one almost everywhere. Integrating
+full periods and a remainder shows that
+\[
+ |J-4\psi_b\psi_a|\le
+ \min\{2r,1/(b|a|)\}.
+\]
+In the product of $m$ coordinates the pure error term is $O(e_{\q\s})$,
+and the mixed terms together are
+$O(e_{\q\s}+(\psi_b\psi_a)^{m-1}/(b|a|))$.
+Both are $O(\sqrt{w_\q w_\s}K_1(\q,\s))$ for $\psi\le1/2$.
+Use the endpoint bound in Lemma~\ref{lem:gcd} on the same union up
+to $W^{32m}$ and the previous tail estimate thereafter.
+\end{proof}
+
+\section{Small pairs and the four-cycle identity}
+
+For every small pair,
+$\eta_\q\eta_\s\le2H^{-39}\min(\eta_\q/b,\eta_\s/|a|)$.
+It follows from Lemma~\ref{lem:scalar} that
+\begin{equation}\label{eq:crude}
+ \E(F_\q F_\s)\ll_\delta H^\delta e_{\q\s},
+ \qquad
+ \sum_{\text{small at }H}e_{\q\s}\ll H^{2-m} M.
+\end{equation}
+The second estimate charges $w_\q/b^m$ to the first vertex, with
+$O(H^2)$ possible ratios. With no primes the factor $H^\delta$
+can be dropped. For $m\ge3$ this settles all small pairs. We now
+work with $m=2$.
+
+At each dyadic $H$ and for each fixed $\vvec$, make a bipartite graph.
+The rows are $H\le b<2H$ and the columns are signed integers
+$0<|a|<2H$. Insert the small pairs from the full family $\cI$,
+oriented as before. Thus $b\ge|a|$ and $(a,b)=1$ on every edge.
+Here $d=g(\vvec)$ is the same throughout one graph. The next lemma is
+the reason for grouping the edges by $\vvec$.
+
+\begin{lemma}[Exceptional displacements]\label{lem:labels}
+For all sufficiently large $H$ one can mark at most one integer $z_{ba}$
+per edge in each coordinate of the graph. The scalar contribution
+in \eqref{eq:J} from all unmarked integers is
+\begin{equation}\label{eq:unmarked}
+ \ll H^{-1}\kappa(d) r .
+\end{equation}
+Every marked integer has $|z_{ba}-c|\le D$ and contributes at most
+$2\kappa(d)r$. If four edges on rows $b,b'$ and columns $a,a'$ have
+marks in a given coordinate, they satisfy
+\begin{equation}\label{eq:cycle}
+ a'(b'z_{ba}-b z_{b'a})-a(b'z_{ba'}-b z_{b'a'})=0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the real numbers $c_{ba}=b\theta_a-a\theta_b$ the left hand side
+of \eqref{eq:cycle} vanishes identically. For integers in the indicated
+intervals its absolute value is at most $16H^2 D_*$, where $D_*$
+is the maximum $D$ in the graph. By smallness and
+$\kappa(d)/\kappa(bd)\le b$, we have
+\begin{equation}\label{eq:physical}
+  D_*\kappa(d)\le 8H^{-38}.
+\end{equation}
+If $\kappa(d)\ge H^{-20}$, mark the unique integer in the interval
+when it exists. The expression in \eqref{eq:cycle} is an integer of
+absolute value less than one for large $H$.
+
+Suppose now that $\kappa(d)<H^{-20}$. Put $T=(H/\kappa(d))^{10}$.
+Then $T>16H^2(1+D_*)$ for large $H$. For this graph fix the set
+$\mathcal L$ of primes $\ell\in\PP$ dividing $d$ with $\ell>T$.
+None divides any $ab$. Write
+\[
+  S=\sum_{\ell\in\mathcal L}\frac1{\ell-1},
+  \qquad S_z=\sum_{\substack{\ell\in\mathcal L\\\ell\mid z}}\frac1{\ell-1}.
+\]
+By Mertens' estimate,
+\[
+ S\ \ge\ \log(1/\kappa(d))-\log\log T-O(1)\ \ge\ 15\log H .
+\]
+For the last inequality use $\log(1/\kappa(d))>20\log H$
+and $\log T=10(\log H+\log(1/\kappa(d)))$.
+In any one displacement interval the prime sets counted by $S_z$
+are disjoint, since the interval has length less than $T$. Mark the
+integer with $S_z>9S/10$ if it exists.
+
+To estimate the others divide $A(z)$ by $d\kappa(d)$. The factors
+in \eqref{eq:A} from $\mathcal L$ contribute at most $\exp(-S+S_z)$.
+At most $S$ integers have $S_z>1$, so those among them that are
+unmarked contribute in total at most $S\exp(-S/10)\ll H^{-1}$.
+For $S_z\le1$ it is important to keep the smaller prime factors.
+Using the random divisor of Lemma~\ref{lem:scalar} restricted to primes
+at most $T$ and dropping the coprimality indicator, their total
+normalized contribution is at most
+\[
+ e^{1-S}\left(1+2D
+ \prod_{\substack{\ell\in\PP,\ \ell\mid d,\ \ell\le T\\\ell\nmid ab}}
+ (1-1/\ell)\right).
+\]
+Indeed an interval of length $2D$ contains at most $1+2D/R$
+multiples of $R$. Since $e^{-S}\le\prod_{\ell\in\mathcal L}(1-1/\ell)$,
+the display is $O(e^{-S}+D\kappa(d)/\kappa(ab))\ll H^{-1}$ by
+\eqref{eq:physical}. Multiplication by $2r\kappa(d)$ proves
+\eqref{eq:unmarked}. The bound for an individual mark follows from
+$A(z)\le d\kappa(d)$.
+
+Finally, four marked integers in the same graph are divisible by a
+common prime of $\mathcal L$. The union of the four omitted sets
+has weight at most $4S/10<S$. Thus the integer in \eqref{eq:cycle}
+is divisible by a prime larger than its absolute value and must vanish.
+\end{proof}
+
+Retain an edge in the graph only if both coordinates have a mark.
+Write $\mathbf z_{ba}$ for this pair of integers. In the product of
+the scalar sums the part using an unmarked integer in at least one
+coordinate is, by Lemma~\ref{lem:labels},
+\begin{equation}\label{eq:residual}
+ \ll H^{-1}(\kappa(d)r)^2\ll_\delta H^{-1+\delta}e_{\q\s}.
+\end{equation}
+This includes the entire product for edges that have just been removed.
+For the remaining contribution the numerator at $b\vvec$ must belong to
+the class
+\[
+   P_{ba}=a^{-1}\mathbf z_{ba}\pmod b\qquad
+        \text{in }(\Z/b\Z)^2 .
+\]
+Indeed $\mathbf z_{ba}=a\p_b-b\p_a$ for each such pair of numerators.
+
+\begin{lemma}[Deleting frequent classes]\label{lem:delete}
+Let $U$ be at least an absolute constant $U_0$. There exist counts
+$0\le \tl F_\q\le F_\q$ for $\q\in\cI$, obtained by deleting
+numerators, such that
+\begin{align}
+ \E(F_\q-\tl F_\q)&\ll U^{-1/5}w_\q ,\label{eq:lost}\\
+ \sum_{\substack{\text{small pairs in }\cJ\\ H>U}}
+     \E(\tl F_\q\tl F_\s)&\ll M \qquad(\cJ\subseteq\cI).
+ \label{eq:small}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+At every $H>U$, in each row $b$ of every graph, delete from the count
+at $b\vvec$ all numerators in classes $P_{ba}$ occurring at least
+$H^{1/4}$ times in the row. There are at most $4H^{3/4}$ such classes.
+The relative cost of one class is at most $(b\kappa(b))^{-2}$.
+To see this, reduce the admissible residues modulo $bd$ to residues
+modulo $b$. Each admissible class modulo $b$ has the same number of
+lifts by the Chinese remainder theorem. The integral per numerator
+class modulo $bd$ is constant, even if the intervals overlap.
+For fixed $\q$ at most $2H$ choices of $b$ and hence of $\vvec$ are
+possible at this height. The total relative cost is
+$O_\delta(H^{-1/4+\delta})$, giving \eqref{eq:lost} by dyadic summation.
+
+Remove the corresponding edges. On the remaining graph every label
+occurs fewer than $H^{1/4}$ times per row. Let $A$ be its zero-one
+matrix, with row and column indices restricted, if desired, to the
+vectors in $\cJ$. For two rows $b,b'$ with two common neighbours
+$a,a'$, reduce \eqref{eq:cycle} modulo $b$ in both coordinates.
+Cancelling $aa'$ gives
+\[
+ b'(P_{ba}-P_{ba'})=0\pmod b .
+\]
+Consequently the labels in row $b$ at all common neighbours agree
+modulo $b/(b,b')$. This permits at most $(b,b')^2$ labels. Thus
+\[
+  (AA^{\mathsf T})_{bb'}\le
+  \min\{4H,(b,b')^2H^{1/4}\}.
+\]
+The bound also holds for a single common neighbour and for identical
+rows. For $(b,b')\le H^{1/4}$ the second term is at most $H^{3/4}$.
+There are at most $2H^{3/4}\tau(b)$ other rows, by summing over
+divisors of $b$ larger than $H^{1/4}$. The maximum row sum of
+$AA^{\mathsf T}$ now gives
+\begin{equation}\label{eq:op}
+  \|A\|_{2\to2}\ll_\delta H^{7/8+\delta}.
+\end{equation}
+
+The terms in \eqref{eq:residual} sum to $O(M)$ by
+\eqref{eq:crude}, including after deletion by positivity.
+The marked contribution of an edge is at most
+$4(\kappa(d)r)^2\ll_\delta H^\delta e_{\q\s}$.
+When $|a|\le H^{15/16}$ there are $O(H^{1+15/16})$ choices of
+$(b,a)$ at each $\q$. Their sum of $e_{\q\s}$ is
+$O(H^{-1/16}M)$. For the other edges use
+\[
+ e_{\q\s}\le H^{-31/16}\sqrt{w_{b\vvec}w_{a\vvec}} .
+\]
+For each $\vvec$ apply \eqref{eq:op} to the two vectors of square roots
+of weights and then apply Cauchy--Schwarz over $\vvec$. The sums of
+squared norms on the two sides are at most $2HM$ and $4HM$,
+respectively, since each fixed $b$ or $a$ determines $\vvec$ from
+the corresponding vector. The resulting bound for the sum of
+$e_{\q\s}$ is
+\[
+ \ll_\delta H^{-31/16+7/8+1+\delta}M
+       =H^{-1/16+\delta}M .
+\]
+Taking $\delta<1/32$ sufficiently small absorbs the additional
+$H^\delta$ in the marked contribution. Summing over dyadic heights
+gives \eqref{eq:small}. All deletions used the full family, and every
+estimate for the remaining graph holds upon restriction.
+\end{proof}
+
+\section{Mean squares and the almost sure estimate}
+
+For $m\ge3$ set $\tl F_\q=F_\q$. For $m=2$ make the deletions of
+Lemma~\ref{lem:delete} in the finite family $\cI$.
+
+\begin{proposition}\label{pr:mean}
+For every subfamily $\cJ$ and $\rho>0$,
+\begin{equation}\label{eq:ms}
+ \E\left|\sum_{\q\in\cJ}(\tl F_\q-w_\q)\right|^2
+ \ll_\rho M\left(W^\rho B^{m-1}+U^\rho+M U^{-1/5}\right).
+\end{equation}
+When $\PP=\varnothing$ and $\psi_\q\le1/2$ the expression in
+parentheses may be replaced by
+\[
+  (\log\log(10+M))^2+\ind_{\{m=2\}}\big(\log(2U)+M U^{-1/5}\big).
+\]
+\end{proposition}
+
+\begin{proof}
+Expand the square as the second moment of the trimmed sum minus
+$M^2$, plus $2M\sum_{\cJ}\E(F_\q-\tl F_\q)$. The last term is
+$O(M^2 U^{-1/5})$ and vanishes for $m\ge3$. When bounding the
+difference of second moments from above, we may restore all deleted
+terms on the diagonal, for nonproportional pairs and for large pairs.
+Apply \eqref{eq:diag}, independence and Lemma~\ref{lem:large}.
+For small pairs use \eqref{eq:crude} for all heights when $m\ge3$
+and up to $U$ when $m=2$. In the latter case the geometric sum is
+$O_\rho(M U^\rho)$, or $O(M\log(2U))$ without primes. For $m=2$
+and $H>U$ use \eqref{eq:small}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Let $A=2^k$ and take for $\cI$ the longest prefix with $M_N\le A$,
+which is finite by divergence. Use $U=\max(U_0,A^{15})$ throughout
+this prefix. The expected total deleted count is $O(A^{-2})$.
+The count itself is a nonnegative integer. By Borel--Cantelli there are almost
+surely no deletions at the given $X$ for all large $k$.
+
+For each dyadic $1\le L\le 2A$ restrict to the longest subprefix
+on which $B_N\le L$. Split this subprefix into consecutive blocks.
+Keep terms of weight greater than one as singletons. In each remaining
+run close a block when its weight first reaches one, retaining any
+final piece as well. There are $O(A+1)$ blocks since there are at
+most $A$ large singletons. Each nonsingleton has weight at most two.
+
+Pad the list of blocks with zeros to a power of two. At each level
+in its dyadic partition the sums of the weights of the intervals
+total at most $A$. By Proposition~\ref{pr:mean}, for any $\nu>0$,
+the sum over that level of the second moments of the centred trimmed
+counts is $O_\nu(A^{1+\nu}L^{m-1})$, using $\rho<\nu/15$. Every
+prefix of whole blocks is the disjoint union of at most one interval
+at each level. Cauchy--Schwarz over the levels bounds the expected
+square of the maximum absolute centred count at block endpoints by
+\[
+             O_\nu((1+k)^2 A^{1+\nu} L^{m-1}).
+\]
+Inside a nonsingleton, positivity bounds the absolute centred count
+by the larger of the endpoint errors plus two.
+
+Use the threshold $A^{1/2+\eps} L^{(m-1)/2}$ and take $\nu<2\eps$.
+Chebyshev's inequality gives a summable exceptional probability even
+after adding the $O(1+k)$ choices of $L$. Borel--Cantelli, followed
+by taking the smallest $A\ge M_N$ and $L\ge B_N$, proves
+\eqref{eq:main}.
+
+For unrestricted numerators with $\psi_\q\le1/2$ only $L=1$ is
+needed. The corresponding maximal second moment is
+$O(A(1+k)^3)$ for $m=2$ and $O(A(1+k)^2(\log(2+k))^2)$
+for $m\ge3$. The thresholds $\sqrt A(1+k)^{\gamma_m+\eps}$
+again give summable probabilities.
+\end{proof}
+
+\section{One form in at least two variables}\label{sec:dual}
+
+We now take $m=1$ and $n\ge2$ in the definition of $F_\q$.
+There is an extra source of decay. On the shell $\norm{\q}=Q$, the
+proportion of coefficient vectors divisible by $b$ is $O_n(b^{1-n})$.
+For $n=2$ this supplies precisely the power of $b$ that disappeared
+when we dropped one coordinate.
+
+Let $\psi_\q\le\Psi_Q$ on each shell, with $\Psi_Q\ge0$. Put
+\[
+ W_Q=Q^{n-1}\Psi_Q,\quad P_h=\sum_{Q\le h} W_Q,\quad
+ M(h)=\sum_{0<\norm{\q}\le h}w_\q,\quad
+ S(h)=\sum_{0<\norm{\q}\le h}F_\q .
+\]
+There are no restrictions on the shifts, even within a shell.
+
+\begin{theorem}\label{th:dual}
+Suppose $P_h\to\infty$. For every $\eps>0$, almost surely,
+\[
+ S(h)=M(h)+O\left(\sqrt{P_h}\log^{\gamma_n+\eps}(2+P_h)\right),
+ \qquad \gamma_2=2,\qquad \gamma_n=3/2\quad(n\ge3).
+\]
+If $\psi_\q=\Psi_Q$ throughout each shell then $M(h)\asymp_n P_h$.
+In this radial case there are solutions at infinitely many vectors
+almost surely exactly when $\sum_Q Q^{n-1}\Psi_Q=\infty$.
+\end{theorem}
+
+For example, for $n=2$ in the radial case the exact expectation at
+height $Q$ is
+\[
+  16Q\Psi_Q\prod_{\substack{\ell\in\PP\\ \ell\mid Q}}(1-\ell^{-2}).
+\]
+This follows by expanding $\kappa(g(\q))$ and noting that for each
+$t\mid Q$ exactly $8Q/t$ vectors in the shell are divisible by $t$.
+For general $n$ the upper bound follows from the shell size. For the
+lower bound take the face $q_1=Q$, $1\le q_i\le Q$ for $i>1$.
+On it the average of $1-\kappa(g(\q))$ is at most
+$\sum_{\ell\mid Q}\ell^{-n}\le\sum_{j\ge2}j^{-2}<1$ by a union
+bound. This proves the claimed comparison. If $\psi$ is only bounded
+by the envelope, $P_h$ can greatly exceed the actual expectation.
+
+\begin{proof}[Proof of the counting estimates]
+For any subcollection $I$ of a finite family of shells put $P=\sum_{Q\in I}W_Q$.
+Section~2 gives $\operatorname{Var}(F_\q)\ll w_\q$.
+For a proportional pair write $V=\norm{\vvec}$, $Q=bV$, $N=|a|V$.
+At fixed $Q,N$ the integers $V,b,|a|$ are determined, since
+$V=(Q,N)$. There are $O_n(V^{n-1})$ choices for $\vvec$.
+Thus summing the absolute covariances for this pair of heights,
+including both signs, gives
+\begin{equation}\label{eq:shell}
+ \sum_{\text{such pairs}}\left|\operatorname{Cov}(F_\q,F_\s)\right|
+ \ll_\delta H^\delta V^{n-1}\min\{\Psi_Q/b,\Psi_N/|a|\}
+ = H^\delta\min\{W_Q/b^n,W_N/|a|^n\}
+\end{equation}
+by \eqref{eq:Jerror}. By the proof of Lemma~\ref{lem:scalar}
+the factor $H^\delta$ can more precisely be replaced by $\tau(b|a|)$,
+since $\kappa(d)\le1$. The same estimate applies to opposite
+vectors at $Q=N$. For each $Q$ there are $O(H^2)$ possible $N$.
+This proves a variance bound $O_n(P)$ if $n\ge3$ by summing
+$O_\delta(H^{2-n+\delta}P)$ over dyadic heights.
+
+Suppose $n=2$. Call a pair of shells large at $H$ if
+$\max(\Psi_Q,\Psi_N)>H^{-40}$. Since $W_Q\ge\Psi_Q$, at most
+$O(PH^{42})$ heights occur in these pairs at $H$. The minimum
+in \eqref{eq:shell} is at most $\sqrt{W_Q W_N}/(b|a|)$.
+For
+$H\le1+P$ apply the divisor-weighted bound of
+Lemma~\ref{lem:gcd} to the positive integers $Q,N$ with weights
+$W_Q,W_N$. There are $(2+P)^{O(1)}$ such heights. For $H>1+P$ use \eqref{eq:EH} with $t\ll PH^{42}$, $\rho=1/16$, absorbing
+$\tau(b|a|)\ll H^{1/32}$ in the decay. This gives $O(P(\log\log(10+P))^4)$.
+
+It remains to treat small pairs for $n=2$. Use \eqref{eq:shell} for $H=1$.
+At $2\le H\le U$ we have $D\le4H^{-39}$, so at most one integer
+displacement can contribute. Its scalar contribution is at most $2r$
+and the sum over the pairs at each such height is $O(P)$, using
+\eqref{eq:shell} without the divisor factor for this upper bound.
+At $H>U$ form the graphs on $b,a$ separately for each
+\emph{vector} $\vvec$ as in Section~4. Here the physical radii are
+at most $H^{-40}$, so $D\le4H^{-39}$ and there is at most one
+integer displacement. It satisfies \eqref{eq:cycle} around every
+four-cycle by the size bound alone. Edges with no displacement have
+zero overlap. The remaining labels are now scalar classes modulo $b$.
+Delete classes occurring at least $H^{1/4}$ times in a row.
+For each vector $b\vvec$ the cost of one class is at most
+$2\Psi_Q/b$, by comparison with unrestricted numerators. Summing
+over a whole shell at a fixed dyadic height costs at most
+\[
+ \sum_{\substack{H\le b<2H\\b\mid Q}}
+       \frac{8Q}{b}\,4H^{3/4}\,\frac{2\Psi_Q}{b}
+ \ll H^{-1/4} W_Q .
+\]
+In particular the total deleted expectation in the subcollection
+is $O(U^{-1/4}P)$.
+
+The remaining graph for each $\vvec$ still satisfies \eqref{eq:op},
+since there are at most $(b,b')$ possible scalar labels at common
+neighbours. For each fixed $V$ take the average of these matrices
+over the $8V$ vectors of norm $V$. Its entries lie in $[0,1]$
+and its operator norm satisfies the same bound. The contribution on
+a surviving edge before averaging is at most
+$2\min(\Psi_Q/b,\Psi_N/|a|)$ by Lemma~\ref{lem:scalar}.
+Summing over the vectors of norm $V$ therefore costs at most the
+corresponding entry of the average matrix times
+\[
+  16\min\{W_Q/b^2,W_N/|a|^2\}.
+\]
+For $|a|\le H^{15/16}$ direct summation gives $O(H^{-1/16}P)$.
+For the remaining edges apply \eqref{eq:op} to the vectors of entries
+$\sqrt{W_{bV}}$ and $\sqrt{W_{|a|V}}$, restricted to the subcollection.
+Their sums of squared norms over $V$ are at most $2HP,4HP$.
+As in Lemma~\ref{lem:delete}, multiplication by $H^{-31/16}$ and
+Cauchy--Schwarz give $O_\delta(H^{-1/16+\delta}P)$.
+This is summable.
+
+Since the sum of the actual expectations is $O_n(P)$, the expansion
+of Proposition~\ref{pr:mean} bounds the mean square of the centred
+trimmed count over $I$ for $n=2$ by a constant times
+\[
+ P\left((\log\log(10+P))^4+\log(2U)+P U^{-1/4}\right).
+\]
+Apply the dyadic maximal argument of Theorem~\ref{th:main} to whole
+shells of weights $W_Q$, using $A=2^k$, $U=\max(U_0,A^{15})$ and
+no subdivision by $L$. A nonsingleton block has expectation $O_n(1)$,
+and a shell of weight greater than one is a singleton. For $n\ge3$
+the untrimmed bound $O_n(P)$ gives a maximal second moment
+$O_n(A(1+k)^2)$. This proves all asserted errors. The last statement
+follows by the expectation comparison and integration in the
+convergent case.
+\end{proof}
+
+Together Theorems~\ref{th:main} and \ref{th:dual} answer the problem
+in Section~5 of Beresnevich and Velani \cite{BV}. For two variables,
+any number of forms, zero shift, no primes and radial radii with
+divergent sum, the count is asymptotic to
+$\sum_{0<\norm{\q}\le h}(2\psi_{\q})^m$. They also cover the
+two-coordinate supports in their Lemma~13 by restriction to the
+first two columns of $X$.
+
+\paragraph{Scope.}
+The almost sure statement is for each fixed sequence of targets,
+radii and ordering. The ability to handle signed vectors does not
+give uniformity over choices made after observing $X$. With one form and one variable the argument loses both the second
+coordinate of the label and the extra divisibility factor on a shell.
+
+\paragraph{AI assistance.}
+OpenAI models assisted with the mathematical arguments, literature
+search, computational checks and preparation of the manuscript.
+
+\paragraph{Supplement.}
+The accompanying \texttt{verify.py} checks finite examples of the
+displacement count, the four-cycle identity and the residue-class
+bounds using exact arithmetic. It also checks the shell expectation.
+The file \texttt{FourCycle.lean} uses Lean~4 \cite{Lean} to verify the
+weighted common-divisor argument for \eqref{eq:cycle} and the deduction
+of label congruence from that identity. The size estimate for the
+integer expression and the Bézout certificates are inputs to these
+lemmas. The analytic estimates and the main theorems are proved
+in the text. The preprint and sources are archived at
+\href{https://github.com/Kohze/moving-target-duffin-schaeffer/releases/tag/v1.0.0}
+{Kohze/moving-target-duffin-schaeffer, v1.0.0}.
+
+\begin{thebibliography}{10}
+\small
+\bibitem{AHR} D. Allen, M. Hauke--Treuer and F. A. Ramírez.
+\emph{The inhomogeneous Khintchine theorem in dimension two}.
+\href{https://arxiv.org/abs/2605.19582}{arXiv:2605.19582} (2026).
+\bibitem{AR} D. Allen and F. A. Ramírez.
+\emph{Independence inheritance and Diophantine approximation for
+systems of linear forms}. Int. Math. Res. Not. 2023, 1760--1794.
+\href{https://arxiv.org/abs/2109.03929}{arXiv:2109.03929}.
+\bibitem{AR2} D. Allen and F. A. Ramírez.
+\emph{Inhomogeneous approximation for systems of linear forms with
+primitivity constraints}. \href{https://arxiv.org/abs/2305.16098v1}{arXiv:2305.16098v1} (2023).
+\bibitem{BV} V. Beresnevich and S. Velani.
+\emph{Classical metric Diophantine approximation revisited: the
+Khintchine--Groshev theorem}. \href{https://doi.org/10.1093/imrn/rnp119}
+{Int. Math. Res. Not. 2010}, 69--86.
+\bibitem{Hauke} M. Hauke.
+\emph{Quantitative inhomogeneous Diophantine approximation for systems
+of linear forms}. Proc. Amer. Math. Soc. 153 (2025), 1867--1880.
+\href{https://arxiv.org/abs/2312.01986}{arXiv:2312.01986}.
+\bibitem{HR} M. Hauke and F. A. Ramírez.
+\emph{The Duffin--Schaeffer conjecture with a moving target}.
+Numbering follows \href{https://arxiv.org/abs/2407.05344v1}{arXiv:2407.05344v1}
+(2024).
+\bibitem{Kim} S. Kim.
+\emph{Inhomogeneous Khintchine--Groshev theorem without monotonicity}.
+\href{https://doi.org/10.1112/blms.70114}{Bull. Lond. Math. Soc.} (2025).
+\bibitem{KMY} D. Koukoulopoulos, J. Maynard and D. Yang.
+\emph{An almost sharp quantitative version of the Duffin--Schaeffer
+conjecture}. \href{https://doi.org/10.1215/00127094-2024-0055}
+{Duke Math. J. 174} (2025), 2011--2065.
+\bibitem{LR} M. Lewko and M. Radziwiłł.
+\emph{Refinements of Gál's theorem and applications}.
+Adv. Math. 305 (2017), 280--297.
+\bibitem{Lean} L. de Moura and S. Ullrich.
+\emph{The Lean 4 theorem prover and programming language}.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{CADE 28} (2021), 625--635.
+\bibitem{OR} C. O'Reilly.
+\emph{Quantitative results on the $k$-dimensional Duffin--Schaeffer
+conjecture}. \href{https://arxiv.org/abs/2602.20056v2}{arXiv:2602.20056v2} (2026).
+\bibitem{PV} A. D. Pollington and R. C. Vaughan.
+\emph{The $k$-dimensional Duffin and Schaeffer conjecture}.
+\href{https://doi.org/10.1112/S0025579300012900}{Mathematika 37} (1990), 190--200.
+\end{thebibliography}
+\end{document}

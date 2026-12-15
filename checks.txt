@@ -1,0 +1,8 @@
+exact CRT, random divisor, primorial 73632
+integrals by independent interval sweep 4000
+signed cycle coordinates 2140
+distinct labels in the sharp two-row example 4
+two-dimensional shell weights 480
+multiplicity controls 4
+'MovingTarget.markedCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingTarget.labelCongruence' depends on axioms: [propext, Classical.choice, Quot.sound]
